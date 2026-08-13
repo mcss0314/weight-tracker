@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.dawang.weighttracker'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dawang.weighttracker"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}
+
+// 构建前把 ../app.html 拷贝进 assets，保证 App 与浏览器版始终同一份。
+def appHtml = file("${rootDir}/../app.html")
+task copyAppHtml(type: Copy) {
+    doFirst {
+        if (!appHtml.exists()) {
+            throw new GradleException("未找到 ${appHtml}，请保持 weight-tracker 目录结构完整（android/ 与 app.html 同级）。")
+        }
+    }
+    from appHtml
+    into "${projectDir}/src/main/assets"
+    rename { "app.html" }
+}
+tasks.named("preBuild") { dependsOn("copyAppHtml") }

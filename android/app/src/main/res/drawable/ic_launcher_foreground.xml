@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 三条逐渐降低的白色柱，寓意体重下行趋势（在深森林绿背景上） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,40 h12 v30 h-12 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M47,46 h12 v24 h-12 z" />
+    <path
+        android:fillColor="#F5E3DA"
+        android:pathData="M64,52 h12 v18 h-12 z" />
+</vector>
